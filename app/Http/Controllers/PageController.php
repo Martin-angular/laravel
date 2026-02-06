@@ -6,17 +6,59 @@ use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
-   public function home() {
-$url = route('product.show',['id' =>42]);
-return "Voici l'url retournée : ". $url;
-   }
-//  return redirect()->route('product.show', ['product'=> '1'])
+    public function show(){
+        $products = [
+            'name' => 'Casquette',
+            'nombre' => 35,
+            'Etat' => true,
+        ];
+        
+        return view('show', [
+            'product' => $products,
+            
+        ]);
+    }
+   
 
-
-
-
-   public function about() {
-
-    return "Description de la boutique";
-} 
+public function home()
+{
+    return view('home');
 }
+
+
+
+
+
+
+
+
+   
+//    public function about(){   
+
+//       return "Voici une description";
+
+//    }
+
+//   public function home() {
+ 
+
+    
+//   return redirect()->route('product.show', ['nombre'=>18]);
+
+
+
+// }
+
+//   public function home() {
+ 
+
+    
+//   return view('vue1');
+
+
+
+// }
+
+
+}
+
