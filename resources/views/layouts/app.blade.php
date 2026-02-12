@@ -81,6 +81,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>@yield('title', 'ShopLaravel')</title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2/dist/tailwind.min.css" rel="stylesheet">
 </head>
@@ -92,8 +93,24 @@
             <a href="{{ route('products.index') }}" class="ml-4">Produits</a>
             <a href="{{ route('about') }}" class="ml-4">À propos</a>
             <a href="{{ route(name: 'contact') }}" class="ml-4">contact</a>
+            <a href="{{ route(name: 'products.create') }}" class="ml-4">Ajouter produit</a>
+
+
+
         </nav>
     </header>
+
+    @if(session('success'))
+        <div class="bg-green-100 text-green-800 p-4 rounded mb-4">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="bg-red-100 text-red-800 p-4 rounded mb-4">
+            {{ session('error') }}
+        </div>
+    @endif
 
     <main class="container mx-auto py-8">
         @yield('content')

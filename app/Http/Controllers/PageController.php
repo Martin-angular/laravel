@@ -2,63 +2,31 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
-    public function show(){
-        $products = [
-            'name' => 'Casquette',
-            'nombre' => 35,
-            'Etat' => true,
-        ];
-        
-        return view('show', [
-            'product' => $products,
-            
-        ]);
+    public function show($id)
+    {
+        // $products = [
+        //     'id' => $id,
+        //     'name' => 'Casquette',
+        //     'nombre' => 35,
+        //     'Etat' => true,
+        // ];
+        $product = Product::find($id);
+
+        return view('show', compact('product'));
     }
-   
-
-public function home()
-{
-    return view('home');
-}
 
 
 
 
-
-
-
-
-   
-//    public function about(){   
-
-//       return "Voici une description";
-
-//    }
-
-//   public function home() {
- 
-
-    
-//   return redirect()->route('product.show', ['nombre'=>18]);
-
-
-
-// }
-
-//   public function home() {
- 
-
-    
-//   return view('vue1');
-
-
-
-// }
+    public function home()
+    {
+        return view('home');
+    }
 
 
 }
-

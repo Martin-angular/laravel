@@ -1,29 +1,38 @@
+@extends('layouts.app')
+
+@section('title', 'Produits - ShopLaravel')
 
 
-<!DOCTYPE html>
-<html>
+@section('content')
 
-<head>
-    <title>Laravel</title>
-</head>
+    <style>
+        .btn.btn-warning {
+            background: blue;
+            padding: 7px;
+            border-radius: 2%;
+            color: white;
+            font-size: 20px;
+        }
+    </style>
 
-<body>
+    <h1>Nom du produit : {{ $product['name']}}</h1>
+    <p>Il y a {{ $product['stock'] }} en stock</p>
+    <p>Disponibilité :{{ $product['stock'] }} </p>
+    <p>Le prix est de {{ $product['price'] }} € </p>
 
-    <h1>This is a Heading {{ $product['name'] }}</h1>
-    <p>Il y a {{ $product['nombre'] }} en stock</p>
-    <p>Disponibilité :{{ $product['Etat'] }} </p>
 
-
-    @if($product['nombre'] > 40)
+    @if($product['stock'] > 40)
 
         <span style="color :green">En stock</span>
-    @elseif($product['nombre'] > 0)
+    @elseif($product['stock'] > 0)
         <span style="color :orange"><strong>limité</strong> </span>
     @else
         <span style="color :red">Rupture de stock</span>
     @endif
 
+    <a href="{{ route('products.edit', $product) }}" class="btn btn-warning">Modifier produit</a>
 
-</body>
 
-</html>
+
+
+@endsection

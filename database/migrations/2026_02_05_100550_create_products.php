@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('category_id')->constrained('categories');
+            $table->foreignId('category_id')->constrained();
             $table->string('name');
             $table->string('image')->nullable();
             $table->string('slug')->unique();
@@ -32,7 +32,5 @@ return new class extends Migration
     public function down()
     {
         Schema::dropIfExists('products');
-        }
-    
-    };
-
+    }
+};

@@ -12,37 +12,53 @@ class JobsSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('categories')->insert([
+        DB::table('jobs')->insert([
             [
-                'name' => 'Matos',
-                'slug' => 'matos',
-                'created_at' => now(),
-                'updated_at' => now(),
+                
+                'queue' => 'default',
+                'payload' => 'displayName',
+                'attempts' => 0,
+                'reserved_at' => null,
+                'available_at' => time(),
+                'created_at' => time(),
             ],
             [
-                'name' => 'Vêtements',
-                'slug' => 'vetements',
-                'created_at' => now(),
-                'updated_at' => now(),
+                
+                'queue' => 'default',
+                'payload' => 'displayName',
+                'attempts' => 0,
+                'reserved_at' => null,
+                'available_at' => time(),
+                'created_at' => time(),
             ],
             [
-                'name' => 'Ski',
-                'slug' => 'ski',
-                'created_at' => now(),
-                'updated_at' => now(),
+                
+                'queue' => 'default',
+                'payload' => 'displayName',
+                'attempts' => 0,
+                'reserved_at' => null,
+                'available_at' => time(),
+                'created_at' => time(),
             ],
             [
-                'name' => 'Bonnet',
-                'slug' => 'bonnet',
-                'created_at' => now(),
-                'updated_at' => now(),
+                
+                'queue' => 'default',
+                'payload' => 'displayName',
+                'attempts' => 0,
+                'reserved_at' => null,
+                'available_at' => time(),
+                'created_at' => time(),
             ],
             [
-                'name' => 'Echarpe',
-                'slug' => 'echarpe',
-                'created_at' => now(),
-                'updated_at' => now(),
+                
+                'queue' => 'default',
+                'payload' => 'displayName',
+                'attempts' => 0,
+                'reserved_at' => null,
+                'available_at' => time(),
+                'created_at' => time(),
             ],
+
         ]);
     }
 }

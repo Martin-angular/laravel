@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use PHPUnit\Util\PHP\Job;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,8 +16,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([CategorySeeder::class, ProductSeeder::class,
-    ]);
+        $this->call([CategorySeeder::class, ProductSeeder::class, UserSeeder::class,JobsSeeder::class]);
+   
 
         User::factory()->create([
             'name' => 'Test User',
